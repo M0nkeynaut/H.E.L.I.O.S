@@ -105,7 +105,7 @@ Der Master sendet die Playlist inkl. vollständiger URLs für lokale Medien (Bil
 **Installation:**
 
 ```bash
-git clone https://github.com/<user>/helios.git
+git clone https://github.com/M0nkeynaut/H.E.L.I.O.S.git
 cd helios
 sudo bash setup.sh
 ```
@@ -151,7 +151,7 @@ sudo pacman -S python python-pip python-virtualenv
 
 **Dann:**
 ```bash
-git clone https://github.com/<user>/helios.git
+git clone https://github.com/M0nkeynaut/H.E.L.I.O.S.git
 cd helios
 python3 -m venv venv
 source venv/bin/activate
@@ -167,7 +167,7 @@ Verwaltung dann unter `http://localhost:5000/admin`, Anzeige unter `http://local
 Zum Testen (Python 3.10+ muss installiert sein):
 
 ```powershell
-git clone https://github.com/<user>/helios.git
+git clone https://github.com/M0nkeynaut/H.E.L.I.O.S.git
 cd helios
 python -m venv venv
 .\venv\Scripts\activate
@@ -204,7 +204,7 @@ Für eine zentrale Instanz, die von mehreren Displays genutzt wird:
 apt update && apt install -y python3 python3-pip python3-venv git
 
 cd /opt
-git clone https://github.com/<user>/helios.git
+git clone https://github.com/M0nkeynaut/H.E.L.I.O.S.git
 cd helios
 
 python3 -m venv venv
