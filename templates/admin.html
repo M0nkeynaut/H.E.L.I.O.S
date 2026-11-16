@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.E.L.I.O.S – Verwaltung</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <!-- Helios Logo -->
+            <svg class="logo-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="24,3 27.4,11.4 34.5,5.8 33.2,14.8 42.2,13.5 36.6,20.6 45,24 36.6,27.4 42.2,34.5 33.2,33.2 34.5,42.2 27.4,36.6 24,45 20.6,36.6 13.5,42.2 14.8,33.2 5.8,34.5 11.4,27.4 3,24 11.4,20.6 5.8,13.5 14.8,14.8 13.5,5.8 20.6,11.4" fill="#c9953c"/>
+                <circle cx="24" cy="24" r="11" fill="#c9953c"/>
+                <path d="M22.5,17.5 C24.5,16 27,17 28,19.5 L29,23 L29,27 L26.5,28 L27.5,29.5 L26.5,31 L27.5,32.5 L25,35 C23,36.5 20.5,36 19,34 L17.5,30 C16,26 17,21 19.5,18.5 Z" fill="#111d35"/>
+            </svg>
+            <div>
+                <h1>H.E.L.I.O.S</h1>
+                <span class="subtitle">Verwaltung</span>
+            </div>
+        </div>
+
+        <ul class="nav-items">
+            <li class="nav-item active" data-tab="dashboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Übersicht</span>
+            </li>
+            <li class="nav-item" data-tab="content">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                <span>Inhalte</span>
+            </li>
+            <li class="nav-item" data-tab="instances">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/><path d="M13 7h2a2 2 0 012 2v2"/><path d="M7 13v2a2 2 0 002 2h2"/></svg>
+                <span>Instanzen</span>
+            </li>
+            <li class="nav-item" data-tab="settings">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span>Einstellungen</span>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="system-info" id="sidebar-system">
+                <div class="info-row"><span class="info-label">IP:</span> <span id="sidebar-ip">–</span></div>
+                <div class="info-row"><span class="info-label">Host:</span> <span id="sidebar-host">–</span></div>
+            </div>
+            <a href="/display" target="_blank" class="btn-display-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Anzeige öffnen
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile header -->
+    <header id="mobile-header">
+        <button id="menu-toggle" aria-label="Menü">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span>H.E.L.I.O.S</span>
+    </header>
+
+    <!-- Main content -->
+    <main id="main">
+
+        <!-- ═══ Dashboard ═══ -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="page-header">
+                <h2>Übersicht</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Inhalte gesamt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-active">0</div>
+                    <div class="stat-label">Aktiv</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-current">–</div>
+                    <div class="stat-label">Aktuell angezeigt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-status">–</div>
+                    <div class="stat-label">Status</div>
+                </div>
+            </div>
+
+            <!-- Live preview -->
+            <div class="card">
+                <h3>Vorschau</h3>
+                <div class="preview-wrapper">
+                    <div class="preview-monitor">
+                        <iframe src="/display" id="preview-iframe" title="Display-Vorschau"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Display controls -->
+            <div class="card">
+                <h3>Steuerung</h3>
+                <div class="control-buttons">
+                    <button class="btn btn-secondary" onclick="controlDisplay('prev')" title="Zurück">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+                    </button>
+                    <button class="btn btn-primary" id="btn-pause-play" onclick="togglePause()" title="Pause/Play">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="controlDisplay('next')" title="Weiter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="controlDisplay('reload')" title="Neu laden">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                    </button>
+                    <span class="control-divider"></span>
+                    <button class="btn btn-secondary" onclick="screenControl('on')" title="Bildschirm ein">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="screenControl('off')" title="Bildschirm aus">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- System info -->
+            <div class="card">
+                <h3>System</h3>
+                <div class="system-grid" id="system-info">
+                    <div class="sys-row"><span>IP-Adresse</span><span id="sys-ip">–</span></div>
+                    <div class="sys-row"><span>Hostname</span><span id="sys-host">–</span></div>
+                    <div class="sys-row"><span>Betriebszeit</span><span id="sys-uptime">–</span></div>
+                    <div class="sys-row"><span>CPU-Temperatur</span><span id="sys-temp">–</span></div>
+                    <div class="sys-row"><span>Speicher</span><span id="sys-mem">–</span></div>
+                    <div class="sys-row"><span>Festplatte</span><span id="sys-disk">–</span></div>
+                </div>
+                <div class="system-actions">
+                    <button class="btn btn-danger-outline btn-sm" onclick="systemAction('restart')">Dienst neustarten</button>
+                    <button class="btn btn-danger-outline btn-sm" onclick="systemAction('reboot')">Pi neustarten</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ Content ═══ -->
+        <section id="tab-content" class="tab-content">
+            <div class="page-header">
+                <h2>Inhalte</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Hinzufügen
+                </button>
+            </div>
+
+            <div id="content-list" class="content-list"></div>
+            <div id="content-empty" class="empty-state hidden">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <p>Noch keine Inhalte vorhanden</p>
+                <button class="btn btn-primary" onclick="openAddModal()">Ersten Inhalt hinzufügen</button>
+            </div>
+        </section>
+
+        <!-- ═══ Instances ═══ -->
+        <section id="tab-instances" class="tab-content">
+            <div class="page-header">
+                <h2>Instanzen</h2>
+                <button class="btn btn-primary" onclick="openInstanceModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Instanz hinzufügen
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Diese Instanz</h3>
+                <div class="instance-self">
+                    <div class="instance-self-info">
+                        <span class="instance-badge master">Lokal</span>
+                        <span id="instance-self-name">–</span>
+                        <span class="instance-ip" id="instance-self-ip">–</span>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="syncAllInstances()" id="btn-sync-all" title="Playlist an alle Mirror-Instanzen senden">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                        Alle synchronisieren
+                    </button>
+                </div>
+            </div>
+
+            <div id="instances-list"></div>
+
+            <div id="instances-empty" class="empty-state hidden">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/><path d="M13 7h2a2 2 0 012 2v2"/><path d="M7 13v2a2 2 0 002 2h2"/></svg>
+                <p>Keine Remote-Instanzen konfiguriert</p>
+                <p class="empty-hint">Füge weitere HELIOS-Instanzen hinzu, um sie von hier aus zu verwalten oder zu synchronisieren.</p>
+            </div>
+        </section>
+
+        <!-- ═══ Settings ═══ -->
+        <section id="tab-settings" class="tab-content">
+            <div class="page-header">
+                <h2>Einstellungen</h2>
+            </div>
+
+            <div class="card">
+                <h3>Anzeige</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="set-display-name">Anzeigename</label>
+                        <input type="text" id="set-display-name" data-key="display_name">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-default-duration">Standard-Anzeigedauer (Sekunden)</label>
+                        <input type="number" id="set-default-duration" data-key="default_duration" min="5" max="3600">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-transition">Übergang</label>
+                        <select id="set-transition" data-key="transition">
+                            <option value="fade">Einblenden</option>
+                            <option value="none">Kein Übergang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-transition-duration">Übergangsdauer (ms)</label>
+                        <input type="number" id="set-transition-duration" data-key="transition_duration" min="0" max="5000" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-url-reload">URL-Aktualisierung (Sekunden)</label>
+                        <input type="number" id="set-url-reload" data-key="url_reload_interval" min="0" max="3600">
+                        <small>0 = keine automatische Aktualisierung</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="set-progress-bar" data-key="show_progress_bar">
+                            <span>Fortschrittsbalken anzeigen</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Uhr</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="set-show-clock" data-key="show_clock">
+                            <span>Uhr anzeigen</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-clock-position">Position</label>
+                        <select id="set-clock-position" data-key="clock_position">
+                            <option value="top-left">Oben links</option>
+                            <option value="top-right">Oben rechts</option>
+                            <option value="bottom-left">Unten links</option>
+                            <option value="bottom-right">Unten rechts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-clock-format">Format</label>
+                        <select id="set-clock-format" data-key="clock_format">
+                            <option value="24h">24-Stunden</option>
+                            <option value="12h">12-Stunden</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Bildschirm-Zeitplan</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="set-screen-schedule" data-key="screen_schedule_enabled">
+                            <span>Zeitplan aktivieren</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-screen-on">Einschalten um</label>
+                        <input type="time" id="set-screen-on" data-key="screen_on">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-screen-off">Ausschalten um</label>
+                        <input type="time" id="set-screen-off" data-key="screen_off">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Instanz</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="set-instance-name">Instanzname</label>
+                        <input type="text" id="set-instance-name" data-key="instance_name" placeholder="z.B. Pi Büro links">
+                        <small>Name zur Identifikation im Netzwerk</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-sync-token">Sync-Token (optional)</label>
+                        <input type="text" id="set-sync-token" data-key="sync_token" placeholder="Gemeinsames Passwort">
+                        <small>Alle Instanzen müssen dasselbe Token verwenden</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Sicherheit</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="set-admin-pin">Admin-PIN (leer = kein Schutz)</label>
+                        <input type="text" id="set-admin-pin" data-key="admin_pin" placeholder="z.B. 1234" maxlength="20">
+                        <small>Schützt die Verwaltungsoberfläche mit einer PIN</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn btn-primary" onclick="saveSettings()">Einstellungen speichern</button>
+                <span id="settings-saved" class="save-indicator hidden">Gespeichert ✓</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══ Add/Edit Content Modal ═══ -->
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title">Inhalt hinzufügen</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-type">Typ</label>
+                    <select id="edit-type" onchange="onTypeChange()">
+                        <option value="url">Webseite (URL)</option>
+                        <option value="image">Bild</option>
+                        <option value="video">Video</option>
+                        <option value="text">Text / Mitteilung</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-title">Titel</label>
+                    <input type="text" id="edit-title" placeholder="z.B. Monitoring Netzwerk A">
+                </div>
+                <div class="form-group" id="group-source-url">
+                    <label for="edit-source">URL</label>
+                    <input type="url" id="edit-source" placeholder="https://monitoring.example.com">
+                </div>
+                <div class="form-group hidden" id="group-source-upload">
+                    <label>Datei hochladen</label>
+                    <div class="upload-area" id="upload-area">
+                        <input type="file" id="edit-file" accept="image/*,video/*" onchange="handleFileSelect(this)">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Datei hierher ziehen oder klicken</span>
+                        <div id="upload-progress" class="hidden">
+                            <div class="progress-bar-mini"><div id="upload-bar"></div></div>
+                            <span id="upload-status">Hochladen…</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="edit-upload-path">
+                </div>
+                <div class="form-group hidden" id="group-source-text">
+                    <label for="edit-text">Nachricht</label>
+                    <textarea id="edit-text" rows="4" placeholder="Nachricht, die auf dem Bildschirm angezeigt wird"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-duration">Anzeigedauer (Sekunden)</label>
+                    <input type="number" id="edit-duration" value="30" min="5" max="3600">
+                    <small id="duration-hint">Bei Videos wird die tatsächliche Videolänge verwendet</small>
+                </div>
+                <div class="form-row hidden" id="group-colors">
+                    <div class="form-group">
+                        <label for="edit-bg-color">Hintergrundfarbe</label>
+                        <input type="color" id="edit-bg-color" value="#1a2744">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-text-color">Textfarbe</label>
+                        <input type="color" id="edit-text-color" value="#ffffff">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+                <button class="btn btn-primary" id="btn-save" onclick="saveContent()">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Instance Modal ═══ -->
+    <div id="instance-modal-overlay" class="modal-overlay hidden" onclick="closeInstanceModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="instance-modal-title">Instanz hinzufügen</h3>
+                <button class="modal-close" onclick="closeInstanceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="inst-edit-id">
+                <div class="form-group">
+                    <label for="inst-name">Name</label>
+                    <input type="text" id="inst-name" placeholder="z.B. Pi Büro rechts">
+                </div>
+                <div class="form-group">
+                    <label for="inst-host">IP-Adresse / Hostname</label>
+                    <input type="text" id="inst-host" placeholder="z.B. 192.168.1.42">
+                </div>
+                <div class="form-group">
+                    <label for="inst-port">Port</label>
+                    <input type="number" id="inst-port" value="5000" min="1" max="65535">
+                </div>
+                <div class="form-group">
+                    <label for="inst-sync-mode">Modus</label>
+                    <select id="inst-sync-mode">
+                        <option value="independent">Unabhängig – nur Monitoring</option>
+                        <option value="mirror">Mirror – empfängt Playlist von hier</option>
+                    </select>
+                    <small><b>Unabhängig:</b> Eigene Inhalte, nur Status sichtbar<br><b>Mirror:</b> Übernimmt die Playlist dieser Instanz</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeInstanceModal()">Abbrechen</button>
+                <button class="btn btn-primary" onclick="saveInstance()">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast-container"></div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

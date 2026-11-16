@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.E.L.I.O.S – Anzeige</title>
+    <link rel="stylesheet" href="/static/css/display.css">
+</head>
+<body>
+    <div id="display-container">
+        <!-- Content frames -->
+        <div id="frame-a" class="frame active"></div>
+        <div id="frame-b" class="frame"></div>
+
+        <!-- Progress bar -->
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <!-- Clock overlay -->
+        <div id="clock" class="hidden"></div>
+
+        <!-- Status overlay (offline, no content, etc.) -->
+        <div id="status-overlay" class="hidden">
+            <div class="status-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                </svg>
+            </div>
+            <div id="status-message">H.E.L.I.O.S wird geladen…</div>
+            <div id="status-sub"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/display.js"></script>
+</body>
+</html>
