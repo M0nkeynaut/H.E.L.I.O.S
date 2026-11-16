@@ -2,11 +2,18 @@
 
 **HTML · Echtzeit · Livescreen · Inhalts-Organisation · Signage-Steuerung**
 
+> **VibeCoded** – Dieses Projekt wurde vollständig mit KI (Claude) entwickelt. Der gesamte Code wurde durch Prompts generiert und im Dialog mit Claude iteriert. Kein Code wurde manuell geschrieben.
+
 Ein leichtgewichtiger Signage- und Display-Manager für Raspberry Pi mit Web-Verwaltungsoberfläche und Multi-Instanz-Unterstützung. Ersatz für FullPageOS.
 
 Zeigt Webseiten, Bilder, Videos und Textnachrichten rotierend auf Bildschirmen an. Die Verwaltung erfolgt bequem über eine Weboberfläche von jedem Gerät im Netzwerk. Mehrere Displays können als Master/Slave verbunden und zentral gesteuert werden.
 
-## Was das Tool macht
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Flask](https://img.shields.io/badge/Flask-3.0+-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![VibeCoded](https://img.shields.io/badge/VibeCoded-with_Claude-blueviolet)
+
+## Features
 
 - **Webseiten rotieren** – Monitoring-Dashboards, Newsseiten etc. werden automatisch im Wechsel angezeigt
 - **Medien anzeigen** – Bilder und Videos können hochgeladen und in die Rotation eingebunden werden
@@ -20,19 +27,25 @@ Zeigt Webseiten, Bilder, Videos und Textnachrichten rotierend auf Bildschirmen a
 - **Drag & Drop** – Inhalte per Drag & Drop in der gewünschten Reihenfolge sortieren
 - **Offline-fähig** – Keine externen CDNs, Fonts oder APIs. Läuft komplett lokal
 
-## Wie es funktioniert
+## Screenshots
 
-### Aufbau
+Die Verwaltungsoberfläche im Navy-Blue-Design:
+
+| Übersicht | Inhalte | Instanzen | Einstellungen |
+|-----------|---------|-----------|---------------|
+| Dashboard mit Live-Vorschau, Stats und Steuerung | Inhalte verwalten, sortieren, aktivieren | Multi-Instanz: Master/Slave verbinden | Anzeige, Uhr, Zeitplan, Sicherheit |
+
+## Architektur
 
 ```
 helios/
 ├── app.py                 # Flask-Webserver (Backend + REST-API)
 ├── database.py            # SQLite-Datenbank (helios.db)
 ├── requirements.txt       # Python-Abhängigkeiten (Flask)
-├── setup.sh               # Installations-Skript für Pi
+├── setup.sh               # Installations-Skript für Raspberry Pi
 ├── static/
 │   ├── css/
-│   │   ├── admin.css      # Verwaltungsoberfläche (Navy-Blue)
+│   │   ├── admin.css      # Verwaltungsoberfläche
 │   │   └── display.css    # Anzeige-Seite (Kiosk)
 │   ├── js/
 │   │   ├── admin.js       # Verwaltungslogik + Instanzen-Management
@@ -42,9 +55,8 @@ helios/
 │   ├── admin.html         # Verwaltungsoberfläche
 │   ├── display.html       # Anzeige (wird im Kiosk gezeigt)
 │   └── login.html         # PIN-Anmeldung
-├── data/
-│   └── helios.db          # SQLite-Datenbank (wird automatisch erstellt)
-└── README.md
+└── data/
+    └── helios.db          # SQLite-Datenbank (wird automatisch erstellt)
 ```
 
 ### Ablauf
@@ -79,9 +91,9 @@ HELIOS unterstützt den Betrieb mit mehreren Raspberry Pis:
 3. Sync-Modus wählen: **Mirror** (Playlist wird übernommen) oder **Unabhängig** (nur Überwachung)
 4. Optional: Sync-Token auf beiden Instanzen identisch setzen (unter Einstellungen) für authentifizierte Kommunikation
 
-**API-Kommunikation:** Der Master sendet die Playlist inkl. vollständiger URLs für lokale Medien (Bilder/Videos), sodass der Slave diese direkt vom Master lädt.
+Der Master sendet die Playlist inkl. vollständiger URLs für lokale Medien (Bilder/Videos), sodass der Slave diese direkt vom Master lädt.
 
-## Was nötig ist, damit es läuft
+## Installation
 
 ### Raspberry Pi (Empfohlen)
 
@@ -93,11 +105,7 @@ HELIOS unterstützt den Betrieb mit mehreren Raspberry Pis:
 **Installation:**
 
 ```bash
-# Repository auf den Pi klonen oder Dateien kopieren
-cd /home/pi
-git clone <repo-url> helios
-
-# Installations-Skript ausführen
+git clone https://github.com/<user>/helios.git
 cd helios
 sudo bash setup.sh
 ```
@@ -122,32 +130,44 @@ sudo systemctl stop helios        # Stoppen
 journalctl -u helios -f           # Logs anzeigen
 ```
 
-### Linux (Arch-basiert, z.B. CachyOS)
+### Linux (allgemein)
 
-Zum Testen oder als Server ohne Kiosk-Modus:
+Zum Testen oder als Server ohne Kiosk-Modus. Python 3.10+ wird benötigt.
 
+**Debian/Ubuntu:**
 ```bash
-# Abhängigkeiten
-sudo pacman -S python python-pip python-virtualenv
+sudo apt install python3 python3-pip python3-venv
+```
 
-# Einrichten
+**Fedora:**
+```bash
+sudo dnf install python3 python3-pip python3-virtualenv
+```
+
+**Arch Linux:**
+```bash
+sudo pacman -S python python-pip python-virtualenv
+```
+
+**Dann:**
+```bash
+git clone https://github.com/<user>/helios.git
 cd helios
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-# Starten
-python app.py
+python3 app.py
 ```
 
 Verwaltung dann unter `http://localhost:5000/admin`, Anzeige unter `http://localhost:5000/display`.
 
 ### Windows
 
-Zum Testen:
+Zum Testen (Python 3.10+ muss installiert sein):
 
 ```powershell
-# Python 3.10+ muss installiert sein
+git clone https://github.com/<user>/helios.git
 cd helios
 python -m venv venv
 .\venv\Scripts\activate
@@ -156,9 +176,23 @@ pip install -r requirements.txt
 python app.py
 ```
 
+### Docker (optional)
+
+Ein Dockerfile ist aktuell nicht enthalten, lässt sich aber einfach erstellen:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN mkdir -p data static/uploads
+EXPOSE 5000
+CMD ["python3", "app.py"]
+```
+
 ### Proxmox (LXC-Container)
 
-Für eine zentrale Instanz, die von mehreren Displays genutzt wird (jedes Display öffnet `/display` im Browser):
+Für eine zentrale Instanz, die von mehreren Displays genutzt wird:
 
 **Container erstellen:**
 - Template: `debian-12-standard` (oder Ubuntu 22.04)
@@ -169,9 +203,8 @@ Für eine zentrale Instanz, die von mehreren Displays genutzt wird (jedes Displa
 ```bash
 apt update && apt install -y python3 python3-pip python3-venv git
 
-# Dateien in den Container kopieren (z.B. per scp oder Git)
 cd /opt
-# git clone <repo-url> helios
+git clone https://github.com/<user>/helios.git
 cd helios
 
 python3 -m venv venv
@@ -199,7 +232,21 @@ systemctl daemon-reload
 systemctl enable --now helios
 ```
 
-**Auf den Raspberry Pis:**
-Chromium im Kiosk-Modus auf `http://<container-ip>:5000/display` zeigen lassen – jeder Pi zeigt dann denselben Inhalt an.
+Jedes Display öffnet dann `http://<container-ip>:5000/display` im Browser (Kiosk-Modus).
 
-> **Hinweis:** Bei der LXC-Variante entfällt der Kiosk-Teil auf dem Server. Der Kiosk läuft direkt auf den Pis (z.B. mit einem einfachen Autostart-Skript für Chromium im Kiosk-Modus). Alternativ kann jeder Pi eine eigene HELIOS-Instanz haben und per Multi-Instanz-Funktion vom LXC-Master synchronisiert werden.
+> **Hinweis:** Bei der LXC-Variante entfällt der Kiosk-Teil auf dem Server. Alternativ kann jeder Pi eine eigene HELIOS-Instanz haben und per Multi-Instanz-Funktion vom LXC-Master synchronisiert werden.
+
+## VibeCoded
+
+Dieses Projekt wurde vollständig durch **Vibe Coding** mit [Claude](https://claude.ai) (Anthropic) erstellt. Das bedeutet:
+
+- Der gesamte Code wurde durch KI generiert
+- Die Entwicklung erfolgte im Dialog: Idee beschreiben → Code generieren → testen → iterieren
+- Kein Code wurde manuell geschrieben
+- Verwendet wurde [Claude Code](https://claude.com/claude-code) (CLI)
+
+> **Hinweis:** VibeCoded-Projekte können Fehler enthalten oder nicht allen Best Practices folgen. Code-Reviews und Tests vor dem produktiven Einsatz werden empfohlen.
+
+## Lizenz
+
+MIT License – siehe [LICENSE](LICENSE).
