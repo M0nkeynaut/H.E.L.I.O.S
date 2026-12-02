@@ -255,3 +255,7 @@ Dieses Projekt wurde vollständig durch **Vibe Coding** mit [Claudet](https://cl
 ## Lizenz
 
 MIT License – siehe [LICENSE](LICENSE).
+
+---
+
+*Vibe-codet mit [Claudet](https://claude.ai) (Anthropic).*
