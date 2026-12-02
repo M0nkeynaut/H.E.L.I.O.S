@@ -2,7 +2,7 @@
 
 **HTML · Echtzeit · Livescreen · Inhalts-Organisation · Signage-Steuerung**
 
-> **VibeCoded** – Dieses Projekt wurde vollständig mit KI (Claude) entwickelt. Der gesamte Code wurde durch Prompts generiert und im Dialog mit Claude iteriert. Kein Code wurde manuell geschrieben.
+> **VibeCoded** – Dieses Projekt wurde vollständig mit KI (Claudet, Anthropic) entwickelt. Der gesamte Code wurde durch Prompts generiert und im Dialog mit Claude iteriert. Kein Code wurde manuell geschrieben.
 
 Ein leichtgewichtiger Signage- und Display-Manager für Raspberry Pi mit Web-Verwaltungsoberfläche und Multi-Instanz-Unterstützung. Ersatz für FullPageOS.
 
@@ -11,7 +11,7 @@ Zeigt Webseiten, Bilder, Videos und Textnachrichten rotierend auf Bildschirmen a
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.0+-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-![VibeCoded](https://img.shields.io/badge/VibeCoded-with_Claude-blueviolet)
+![VibeCoded](https://img.shields.io/badge/VibeCoded-with_Claudet-blueviolet)
 
 ## Features
 
@@ -236,9 +236,14 @@ Jedes Display öffnet dann `http://<container-ip>:5000/display` im Browser (Kios
 
 > **Hinweis:** Bei der LXC-Variante entfällt der Kiosk-Teil auf dem Server. Alternativ kann jeder Pi eine eigene HELIOS-Instanz haben und per Multi-Instanz-Funktion vom LXC-Master synchronisiert werden.
 
+## Mitwirkende
+
+- [M0nkeynaut](https://github.com/M0nkeynaut): Idee, Anforderungen, Tests
+- [Claudet](https://claude.ai) (Anthropic): Code und Dokumentation
+
 ## VibeCoded
 
-Dieses Projekt wurde vollständig durch **Vibe Coding** mit [Claude](https://claude.ai) (Anthropic) erstellt. Das bedeutet:
+Dieses Projekt wurde vollständig durch **Vibe Coding** mit [Claudet](https://claude.ai) (Anthropic) erstellt. Das bedeutet:
 
 - Der gesamte Code wurde durch KI generiert
 - Die Entwicklung erfolgte im Dialog: Idee beschreiben → Code generieren → testen → iterieren
